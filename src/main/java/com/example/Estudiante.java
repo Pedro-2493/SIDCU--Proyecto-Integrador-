@@ -1,11 +1,18 @@
 package com.example;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Estudiante {
+
     // ──── Atributos ────────────────────────────────────────────────────
     private int id;
     private String nombre;
     private String correo;
     private String ciudad;
+
+    // Relación: un Estudiante puede tener muchos Interes (0..*)
+    private List<Interes> intereses;
 
     // ──── Constructor ──────────────────────────────────────────────────
     public Estudiante(int id, String nombre, String correo, String ciudad) {
@@ -13,12 +20,24 @@ public class Estudiante {
         this.nombre = nombre;
         this.correo = correo;
         this.ciudad = ciudad;
+        this.intereses = new ArrayList<>();
     }
 
     // ──── Métodos ──────────────────────────────────────────────────────
 
     /**
-     * Permite al estudiante buscar una carrera dentro del sistema.
+     * Registra el interés del estudiante por una carrera.
+     *
+     * @param carrera la carrera por la que el estudiante muestra interés
+     */
+    public void buscarCarrera(Carrera carrera) {
+        Interes interes = new Interes(this, carrera);
+        intereses.add(interes);
+        System.out.println(nombre + " mostró interés en: " + carrera.getNombre());
+    }
+
+    /**
+     * Sobrecarga sin parámetros para compatibilidad con el diagrama original.
      */
     public void buscarCarrera() {
         System.out.println(nombre + " está buscando una carrera...");
@@ -62,6 +81,14 @@ public class Estudiante {
 
     public void setCiudad(String ciudad) {
         this.ciudad = ciudad;
+    }
+
+    public List<Interes> getIntereses() {
+        return intereses;
+    }
+
+    public void setIntereses(List<Interes> intereses) {
+        this.intereses = intereses;
     }
 
     @Override
